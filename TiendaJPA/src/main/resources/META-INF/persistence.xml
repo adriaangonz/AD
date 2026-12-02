@@ -8,6 +8,7 @@ https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <!-- Entidades que gestiona esta unidad de persistencia -->
         <class>com.tienda.modelo.Producto</class>
+        <class>com.tienda.modelo.Categoria</class>
         <properties>
             <!-- Conexión -->
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>

@@ -9,6 +9,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -26,6 +28,10 @@ public class Producto {
     private BigDecimal precio;
     private int stock;
     private LocalDate fechaAlta;
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 
     /**
      * Constructor vacío: obligatorio para JPA.
@@ -80,12 +86,19 @@ public class Producto {
     public void setFechaAlta(LocalDate fechaAlta) {
         this.fechaAlta = fechaAlta;
     }
-    
-    
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
 
     @Override
     public String toString() {
         return "Producto{id=" + id + ", nombre=" + nombre + ", precio=" + precio
-                + ", stock=" + stock + ", fechaAlta=" + fechaAlta + "}";
+                + ", stock=" + stock + ", fechaAlta=" + fechaAlta
+                + ", categoria=" + (categoria == null ? "-" : categoria.getNombre()) + "}";
     }
 }

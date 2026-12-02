@@ -149,27 +149,66 @@ public class ProductoDAO {
         }
     }
 
-    public List<Producto> buscarPorNombres(String texto) {
+    /**
+     * READ con LIKE: productos cuyo nombre contiene el texto (sin distinguir mayúsculas/minúsculas).
+     */
+    public List<Producto> buscarPorNombre(String texto) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            return em.createQuery("SELECT p FROM Producto p WHERE LOWER(p.nombre) LIKE LOWER(:nombre) ORDER BY p.nombre", Producto.class)
+            return em.createQuery(
+                    "SELECT p FROM Producto p WHERE LOWER(p.nombre) LIKE LOWER(:nombre) ORDER BY p.nombre",
+                    Producto.class)
                     .setParameter("nombre", "%" + texto + "%")
                     .getResultList();
-        } catch (RuntimeException ex) {
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
-            throw ex;
         } finally {
             em.close();
         }
     }
 
+    /**
+     * COUNT: número total de productos.
+     */
     public long contar() {
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            return em.createQuery("SELECT COUNT(p) FROM Producto p")
-                    .getFirstResult();
+            return em.createQuery("SELECT COUNT(p) FROM Producto p", Long.class)
+                    .getSingleResult();
+        } finally {
+            em.close();
+        }
+    }
+
+    /**
+     * READ por categoría: productos pertenecientes a la categoría indicada.
+     */
+    public List<Producto> buscarPorCategoria(String nombreCategoria) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                    "SELECT p FROM Producto p WHERE p.categoria.nombre = :cat ORDER BY p.nombre",
+                    Producto.class)
+                    .setParameter("cat", nombreCategoria)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    /**
+     * UPDATE: suma unidades al stock de un producto existente.
+     */
+    public boolean reponerStock(Long id, int unidades) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            Producto p = em.find(Producto.class, id);
+            if (p == null) {
+                em.getTransaction().rollback();
+                return false;
+            }
+            p.setStock(p.getStock() + unidades);
+            em.getTransaction().commit();
+            return true;
         } catch (RuntimeException ex) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
