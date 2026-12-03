@@ -81,52 +81,13 @@ public class TallerDAO {
         
     }
     
-    public boolean importarCSV(String rutaArchivo) {
+    public boolean importarCSV(String rutaArchivo) throws IOException {
         String sql = "INSERT INTO reparaciones (matricula, descripcion, fecha_entrada, fecha_salida, coste, id_cliente) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection con = ConexionBD.getConexion()) {
             List<String> lineas = Files.readAllLines(Path.of(rutaArchivo), StandardCharsets.UTF_8);
-            con.setAutoCommit(false);
-            try (PreparedStatement ps = con.prepareStatement(sql)) {
-                for (int i = 1; i < lineas.size(); i++) {
-                    String linea = lineas.get(i);
-                    if (linea.isBlank()) {
-                        continue;
-                    }
-                    String[] datos = linea.split(";", -1);
-                    ps.setString(1, datos[0].trim());
-                    ps.setString(2, datos[1].trim());
-                    ps.setDate(3, Date.valueOf(LocalDate.parse(datos[2])));
-                    if (datos[3].isBlank()) {
-                        ps.setNull(4, Types.DATE);
-                    } else {
-                        ps.setDate(4, Date.valueOf(LocalDate.parse(datos[3])));
-                    }
-                    if (datos[4].isBlank()) {
-                        ps.setNull(5, Types.DECIMAL);
-                    } else {
-                        ps.setBigDecimal(5, new BigDecimal(datos[4]));
-                    }
-                    if (datos[5].isBlank()) {
-                        ps.setNull(6, Types.INTEGER);
-                    } else {
-                        ps.setInt(6, Integer.parseInt(datos[5].trim()));
-                    }
-                    ps.addBatch();
-                }
-                ps.executeBatch();
-                con.commit();
-                return true;
-            } catch (SQLException e) {
-                con.rollback();
-                System.out.println("eRROR");
-                return false;
-            } finally {
-                con.setAutoCommit(true);
-            }
-        } catch (SQLException | IOException ex) {
-            System.out.println("Error");
-            return false;
+            
+        } catch (SQLException ex) {
+            System.getLogger(TallerDAO.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
-    }
 }

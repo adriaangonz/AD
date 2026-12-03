@@ -18,26 +18,24 @@ import java.util.Properties;
  * @author adrian
  */
 public class ConexionBD {
-
     private static final String FICHERO = "/db.properties";
     private static final Properties PROPS = cargarPropiedades();
     private static final String URL = obligatoria(PROPS, "db.url");
     private static final String USER = obligatoria(PROPS, "db.user");
     private static final String PASSWORD = obligatoria(PROPS, "db.password");
-
+    
     private ConexionBD() {
-
+        
     }
 
     public static Connection getConexion() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
-
     private static Properties cargarPropiedades() {
         Properties props = new Properties();
         try (InputStream in = ConexionBD.class.getResourceAsStream(FICHERO)) {
             if (in == null) {
-                throw new IllegalStateException("No se encuentra el fichero" + FICHERO);
+                throw new IllegalStateException("NO se encuentra");
             }
             props.load(new InputStreamReader(in, StandardCharsets.UTF_8));
         } catch (IOException ex) {
@@ -47,11 +45,11 @@ public class ConexionBD {
     }
 
     private static String obligatoria(Properties PROPS, String valor) {
-        String texto = PROPS.getProperty(valor);
-        if (texto == null || texto.isBlank()) {
-            throw new IllegalStateException("No se encuentra la propiedad: " + texto);
+        String texto = PROPS.getProperty(valor).trim();
+        if (texto==null) {
+            throw new IllegalStateException("nos e ecuntra");
         }
-        return texto.trim();
+        return texto;
     }
 
 }

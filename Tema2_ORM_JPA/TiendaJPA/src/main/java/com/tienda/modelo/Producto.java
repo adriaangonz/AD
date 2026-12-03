@@ -9,38 +9,35 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/**
+ *
+ * @author adrian
+ */
 @Entity
-@Table(name = "productos")
+@Table(name="productos")
 public class Producto {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    
     @Column(nullable = false, length = 100)
     private String nombre;
-    @Column(precision = 10, scale = 2)
+    
+    @Column(precision = 10, scale= 2)
     private BigDecimal precio;
+    
     private int stock;
     private LocalDate fechaAlta;
 
-    @ManyToOne
-    @JoinColumn(name = "categoria_id")
-    private Categoria categoria;
-
-    /**
-     * Constructor vacío: obligatorio para JPA.
-     */
+    //vacio obligatorio para JPA
     public Producto() {
     }
 
     public Producto(String nombre, BigDecimal precio, int stock, LocalDate fechaAlta) {
-
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
@@ -87,18 +84,8 @@ public class Producto {
         this.fechaAlta = fechaAlta;
     }
 
-    public Categoria getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(Categoria categoria) {
-        this.categoria = categoria;
-    }
-
     @Override
     public String toString() {
-        return "Producto{id=" + id + ", nombre=" + nombre + ", precio=" + precio
-                + ", stock=" + stock + ", fechaAlta=" + fechaAlta
-                + ", categoria=" + (categoria == null ? "-" : categoria.getNombre()) + "}";
+        return "Producto{" + "id=" + id + ", nombre=" + nombre + ", precio=" + precio + ", stock=" + stock + ", fechaAlta=" + fechaAlta + '}';
     }
 }
