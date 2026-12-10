@@ -15,6 +15,7 @@ Repositorio unificado de la asignatura **Acceso a Datos (DAM2)** con apuntes, gu
 AD/
 ├── Tema1_JDBC/               # Proyectos Maven con JDBC (MySQL, SQLite, PostgreSQL)
 ├── Tema2_ORM_JPA/            # Proyectos resueltos de ORM con JPA / Hibernate + Guía PDF
+├── Tema6_Componentes_APIs_JavaBeans/ # Proyectos de Componentes, APIs y JavaBeans
 ├── Materiales/               # Apuntes, PDFs de teoría y enunciados por unidad
 │   ├── UD1_JDBC/
 │   ├── UD2_ORM_JPA/
@@ -66,3 +67,9 @@ Proyectos NetBeans/Maven trabajando directamente con JDBC (`Connection`, `Prepar
 - **`Materiales/UD1_JDBC/`**: teoría JDBC, `ResultSet`, SQLite, comparativa de gestores y hojas de ejercicios (`Hoja_00` a `Hoja_1-05`).
 - **`Materiales/UD2_ORM_JPA/`**: guiones y prácticas de Hibernate/JPA.
 - **`Materiales/UD4_Acceso_a_Ficheros/`**: apuntes de ficheros, CSV, XML (JAXB), serialización y expresiones regulares.
+
+---
+
+## Tema 6 — Componentes, APIs y JavaBeans (`Tema6_Componentes_APIs_JavaBeans/`)
+
+- **`tienda-beans`**: Proyecto Maven con el JavaBean `Producto` (`Serializable`, propiedad ligada `stockActual`, restringida `pvp` e indexada `etiquetas`) y los receptores `Pedido`, `ControlPrecio` y `AvisoAlmacen`, junto con `PruebaEventos`.
