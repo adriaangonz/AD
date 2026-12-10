@@ -1,26 +1,68 @@
-# AD (Acceso a Datos)
+# Acceso a Datos (AD) — DAM2
 
-Repositorio de la asignatura **Acceso a Datos (DAM2)** con los proyectos Maven de NetBeans y los materiales teóricos/prácticos.
+![Java](https://img.shields.io/badge/Java-17%2B-orange?style=flat-square&logo=openjdk)
+![Maven](https://img.shields.io/badge/Maven-Project-C71A36?style=flat-square&logo=apachemaven)
+![Hibernate](https://img.shields.io/badge/Hibernate-JPA-59666C?style=flat-square&logo=hibernate)
+![MySQL](https://img.shields.io/badge/MySQL%20%2F%20SQLite-JDBC-4479A1?style=flat-square&logo=mysql)
 
-## Proyectos NetBeans (Maven)
+Repositorio unificado de la asignatura **Acceso a Datos (DAM2)** con apuntes, guías en PDF, enunciados y proyectos Maven resueltos.
 
-- `Biblioteca_MySQL_JDBC`
-- `Biblioteca_SQLite_JDBC`
+---
+
+## Estructura del repositorio
+
+```text
+AD/
+├── Tema1_JDBC/               # Proyectos Maven con JDBC (MySQL, SQLite, PostgreSQL)
+├── Tema2_ORM_JPA/            # Proyectos resueltos de ORM con JPA / Hibernate + Guía PDF
+├── Materiales/               # Apuntes, PDFs de teoría y enunciados por unidad
+│   ├── UD1_JDBC/
+│   ├── UD2_ORM_JPA/
+│   └── UD4_Acceso_a_Ficheros/
+└── README.md
+```
+
+---
+
+## Tema 1 — JDBC (`Tema1_JDBC/`)
+
+Proyectos NetBeans/Maven trabajando directamente con JDBC (`Connection`, `PreparedStatement`, `ResultSet`, transacciones, procedimientos almacenados y lotes):
+
+- `Biblioteca_MySQL_JDBC` / `Biblioteca_SQLite_JDBC`
 - `Conexiones_JDBC`
 - `ExamenRepaso_JDBC`
 - `GestionPeliculas_JDBC`
+- `Practica_Batch_Callable_JDBC`
 - `PracticaVeterinaria_JDBC`
 - `PreguntasTest_JDBC`
 - `Superheroes_JDBC`
-- `TiendaJPA`
+- `Taller_JDBC`
+
+> **Guía destacada:** [`TUTORIAL_COMPLETO_JDBC.pdf`](Materiales/UD1_JDBC/Teoria/TUTORIAL_COMPLETO_JDBC.pdf)
+
+---
+
+## Tema 2 — ORM, JPA e Hibernate (`Tema2_ORM_JPA/`)
+
+> **Guía completa:** [`Guia_Completa_ORM_Hibernate_JPA.pdf`](Tema2_ORM_JPA/Guia_Completa_ORM_Hibernate_JPA.pdf) — explicación visual de qué es un ORM, arquitectura Hibernate/JPA, ciclo de vida de entidades, relaciones (`@OneToOne`, `@OneToMany`, `@ManyToOne`, `@ManyToMany`), transacciones, *dirty checking* y JPQL.
+>
+> **Respuestas y SQL:** [`Respuestas_Taller_y_Practicas.md`](Tema2_ORM_JPA/docs/Respuestas_Taller_y_Practicas.md)
+
+| Proyecto | Contenido principal |
+|---|---|
+| `BibliotecaJPA-basico` | Entidad `Libro`, `JPAUtil`, `LibroDAO` (CRUD + prestar/devolver) |
+| `BibliotecaJPA-relaciones` | `Socio`, `Prestamo` (`@ManyToOne`), transacciones atómicas y control FK |
+| `BibliotecaJPA-autores` | `Autor` (`@ManyToMany`), `Carnet` (`@OneToOne`), `LEFT JOIN FETCH`, `LazyInitializationException` |
+| `TiendaJPA-completo` | `Producto`, `Categoria` (`@OneToMany` + `CascadeType.PERSIST`) y consultas JPQL |
+| `TiendaJPA` | Versión inicial del taller de tienda |
+| `EmpleadosJPA` | `Empleado`, `Departamento` (`@Enumerated`), `Direccion` (`@Embeddable`), callbacks `@PrePersist`/`@PreUpdate` |
+
+*(Nota: los archivos `persistence.xml` con credenciales locales están excluidos en `.gitignore`; cada proyecto incluye su `persistence.xml.example`.)*
+
+---
 
 ## Materiales (`Materiales/`)
 
-- `Materiales/UD4_Acceso_a_Ficheros/`
-  - `Teoria/`: apuntes de ficheros (`ud_04.pdf`, `ud_04_resumen_ficheros.pdf`), CSV, XML con JAXB, serialización de objetos, programación funcional y expresiones regulares.
-  - `Ejercicios_y_Recursos/`: enunciados (`AD_Hoja_4-02_Fich_CSV.pdf`, `enunciado_moodle.txt`), CSVs (`ciudades.csv`, `titanic_ejercicio.csv`) y código base (`App_Ciudades/`, `GestorArchivos/`).
-- `Materiales/UD1_JDBC/`
-  - `Teoria/`: teoría JDBC, `ResultSet` actualizable/transacciones/metadatos, scripts, SQLite y comparativa de los tres gestores (SQLite, MySQL, PostgreSQL).
-  - `Enunciados_y_Soluciones/`: hojas de ejercicios (`Hoja_00_Peliculas`, `Guion_BD`, `Hoja_1-02_Consultas`, `Hoja_1-03_Veterinaria`, `Hoja_1-04_Cursos`, `Hoja_1-04_Heroes`, `Hoja_1-05_Concurso`) y recursos de `Biblioteca`.
-- `Materiales/UD_JPA_Hibernate/`
-  - `Taller_Hibernate_JPA_NetBeans_MySQL.pdf`
+- **`Materiales/UD1_JDBC/`**: teoría JDBC, `ResultSet`, SQLite, comparativa de gestores y hojas de ejercicios (`Hoja_00` a `Hoja_1-05`).
+- **`Materiales/UD2_ORM_JPA/`**: guiones y prácticas de Hibernate/JPA.
+- **`Materiales/UD4_Acceso_a_Ficheros/`**: apuntes de ficheros, CSV, XML (JAXB), serialización y expresiones regulares.

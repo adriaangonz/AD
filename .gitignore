@@ -9,3 +9,4 @@ nbproject/private/
 *.ear
 *.log
 .DS_Store
+**/persistence.xml
