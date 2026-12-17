@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.2"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
+
+    <!-- ponemos el mismo nombre de persistencia que el usado en JPAUtil -->
+    <persistence-unit name="TallerPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Entidades que gestiona esta unidad: añadirás aquí una línea <class>
+             por cada entidad, con el nombre completo de la clase -->
+        <class>com.taller.modelo.Cliente</class>
+        <class>com.taller.modelo.Vehiculo</class>
+        <properties>
+            <!-- Conexión -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/taller_orm"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="1234"/>
+
+            <!-- validate: las tablas vienen hechas en taller_orm_inicial.sql.
+                 Hibernate no las toca: solo comprueba que las entidades coinciden con ellas -->
+            <property name="hibernate.hbm2ddl.auto" value="validate"/>
+
+            <!-- Mostrar en la consola el SQL que genera Hibernate -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
