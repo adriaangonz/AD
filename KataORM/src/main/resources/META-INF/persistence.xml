@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.2"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
+    <persistence-unit name="kataPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- TODO 1 (2 líneas): Registra aquí las 2 entidades con <class>...</class>
+             - com.kata.modelo.Categoria
+             - com.kata.modelo.Juego
+        -->
+        <class>com.kata.modelo.Categoria</class>
+        <class>com.kata.modelo.Juego</class>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/kata_orm"/>
+            <property name="jakarta.persistence.jdbc.user" value="adrian"/>
+            <property name="jakarta.persistence.jdbc.password" value="adrian"/>
+
+            <!-- TODO 2 (1 línea): Añade la propiedad hibernate.hbm2ddl.auto con value="update"
+                 (así Hibernate crea/actualiza las tablas sin borrar tus datos en cada ejecución)
+            -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
