@@ -95,7 +95,7 @@ public class Main {
     }
 
     private static void llamarPrestar(Scanner sc) {
-        // TODO: CallableStatement "{call prestar(?, ?)}"
+        String sql = "{call prestar(?, ?)}";
     }
 
     private static void llamarLibrosDisponibles(Scanner sc) {

@@ -56,6 +56,7 @@ public class ClienteDAO {
             em.getTransaction().begin();
             Cliente c = em.find(Cliente.class, id);
             if (c == null) {
+                em.getTransaction().rollback();
                 return false;
             }
             c.setTelefono(telefono);
@@ -77,6 +78,7 @@ public class ClienteDAO {
             em.getTransaction().begin();
             Cliente c = em.find(Cliente.class, id);
             if (c == null) {
+                em.getTransaction().rollback();
                 return false;
             }
             em.remove(c);
@@ -87,6 +89,37 @@ public class ClienteDAO {
                 em.getTransaction().rollback();
             }
             return false;
+        } finally {
+            em.close();
+        }
+    }
+
+    public List<Cliente> listarSinTelefono() {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery("SELECT c FROM Cliente c WHERE c.telefono IS NULL ORDER BY c.nombre", Cliente.class)
+                    .getResultList();
+        }
+    }
+
+    public Long contar() {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            long clientes = em.createQuery("SELECT COUNT(c) FROM Cliente c", Long.class).getSingleResult();
+            return clientes == 0 ? null : clientes;
+        }
+    }
+
+    public Cliente actualizar(Cliente c) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            Cliente actualizado = em.merge(c);
+            em.getTransaction().commit();
+            return actualizado;
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            return null;
         } finally {
             em.close();
         }
