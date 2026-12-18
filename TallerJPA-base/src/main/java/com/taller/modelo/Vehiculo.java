@@ -37,6 +37,12 @@ public class Vehiculo {
     public Vehiculo() {
     }
 
+    public Vehiculo(String matricula, String marca, String modelo) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.modelo = modelo;
+    }
+
     public Vehiculo(String matricula, String marca, String modelo, Cliente cliente) {
         this.matricula = matricula;
         this.marca = marca;

@@ -1,6 +1,7 @@
 package com.taller.dao;
 
 import com.taller.modelo.Cliente;
+import com.taller.modelo.Vehiculo;
 import com.taller.util.JPAUtil;
 import jakarta.persistence.EntityManager;
 import java.util.List;
@@ -77,7 +78,7 @@ public class ClienteDAO {
         try {
             em.getTransaction().begin();
             Cliente c = em.find(Cliente.class, id);
-            if (c == null) {
+            if (c == null || !c.getListaDeVehiculos().isEmpty()) {
                 em.getTransaction().rollback();
                 return false;
             }
@@ -122,6 +123,14 @@ public class ClienteDAO {
             return null;
         } finally {
             em.close();
+        }
+    }
+    
+    public Cliente buscarConVehiculos(String dni) {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery("SELECT c FROM Cliente c LEFT JOIN FETCH c.listaDeVehiculos WHERE dni = :dni", Cliente.class)
+                    .setParameter("dni", dni)
+                    .getSingleResultOrNull();
         }
     }
 }
